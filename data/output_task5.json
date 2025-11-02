@@ -1,0 +1,200 @@
+{
+  "results": [
+    {
+      "graph_id": 1,
+      "input_stats": {
+        "vertices": 12,
+        "edges": 13,
+        "density": "sparse",
+        "variant": "pure_dag",
+        "source": 0
+      },
+      "tarjan_scc": {
+        "num_sccs": 12,
+        "sccs": [
+          [
+            11
+          ],
+          [
+            10
+          ],
+          [
+            9
+          ],
+          [
+            7
+          ],
+          [
+            8
+          ],
+          [
+            6
+          ],
+          [
+            5
+          ],
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            4
+          ],
+          [
+            2
+          ],
+          [
+            0
+          ]
+        ],
+        "operations_count": 60,
+        "execution_time_ms": 0.0472
+      },
+      "condensation_graph": {
+        "vertices": 12,
+        "edges": 13
+      },
+      "topological_sort": {
+        "topological_order": [
+          11,
+          8,
+          10,
+          7,
+          9,
+          6,
+          5,
+          3,
+          4,
+          2,
+          1,
+          0
+        ],
+        "operations_count": 37,
+        "execution_time_ms": 0.0765
+      },
+      "shortest_path": {
+        "source": 0,
+        "path": [
+          11,
+          8,
+          7,
+          6,
+          5,
+          3,
+          2,
+          1,
+          0
+        ],
+        "edges": [
+          {
+            "u": 11,
+            "v": 8,
+            "w": 4.0
+          },
+          {
+            "u": 8,
+            "v": 7,
+            "w": 2.0
+          },
+          {
+            "u": 7,
+            "v": 6,
+            "w": 1.0
+          },
+          {
+            "u": 6,
+            "v": 5,
+            "w": 3.0
+          },
+          {
+            "u": 5,
+            "v": 3,
+            "w": 4.0
+          },
+          {
+            "u": 3,
+            "v": 2,
+            "w": 1.0
+          },
+          {
+            "u": 2,
+            "v": 1,
+            "w": 2.0
+          },
+          {
+            "u": 1,
+            "v": 0,
+            "w": 1.0
+          }
+        ],
+        "path_length": 18.0,
+        "operations_count": 37,
+        "execution_time_ms": 0.0569,
+        "total_operations_count": 134,
+        "total_execution_time_ms": 0.1806
+      },
+      "longest_path": {
+        "critical_path_length": 21.0,
+        "critical_path": [
+          11,
+          10,
+          9,
+          6,
+          5,
+          3,
+          2,
+          1,
+          0
+        ],
+        "edges": [
+          {
+            "u": 11,
+            "v": 10,
+            "w": 3.0
+          },
+          {
+            "u": 10,
+            "v": 9,
+            "w": 5.0
+          },
+          {
+            "u": 9,
+            "v": 6,
+            "w": 2.0
+          },
+          {
+            "u": 6,
+            "v": 5,
+            "w": 3.0
+          },
+          {
+            "u": 5,
+            "v": 3,
+            "w": 4.0
+          },
+          {
+            "u": 3,
+            "v": 2,
+            "w": 1.0
+          },
+          {
+            "u": 2,
+            "v": 1,
+            "w": 2.0
+          },
+          {
+            "u": 1,
+            "v": 0,
+            "w": 1.0
+          }
+        ],
+        "operations_count": 200,
+        "execution_time_ms": 0.2822,
+        "total_operations_count": 297,
+        "total_execution_time_ms": 0.40590000000000004
+      }
+    }
+  ]
+}

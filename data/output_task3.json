@@ -1,0 +1,126 @@
+{
+  "results": [
+    {
+      "graph_id": 1,
+      "input_stats": {
+        "vertices": 7,
+        "edges": 7,
+        "density": "sparse",
+        "variant": "many_sccs",
+        "source": 0
+      },
+      "tarjan_scc": {
+        "num_sccs": 5,
+        "sccs": [
+          [
+            6
+          ],
+          [
+            5
+          ],
+          [
+            4
+          ],
+          [
+            3
+          ],
+          [
+            2,
+            1,
+            0
+          ]
+        ],
+        "operations_count": 35,
+        "execution_time_ms": 0.0481
+      },
+      "condensation_graph": {
+        "vertices": 5,
+        "edges": 4
+      },
+      "topological_sort": {
+        "topological_order": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "operations_count": 14,
+        "execution_time_ms": 0.0979
+      },
+      "shortest_path": {
+        "source": 0,
+        "path": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "edges": [
+          {
+            "u": 4,
+            "v": 3,
+            "w": 4.0
+          },
+          {
+            "u": 3,
+            "v": 2,
+            "w": 2.0
+          },
+          {
+            "u": 2,
+            "v": 1,
+            "w": 5.0
+          },
+          {
+            "u": 1,
+            "v": 0,
+            "w": 1.0
+          }
+        ],
+        "path_length": 12.0,
+        "operations_count": 12,
+        "execution_time_ms": 0.1619,
+        "total_operations_count": 61,
+        "total_execution_time_ms": 0.30789999999999995
+      },
+      "longest_path": {
+        "critical_path_length": 12.0,
+        "critical_path": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "edges": [
+          {
+            "u": 4,
+            "v": 3,
+            "w": 4.0
+          },
+          {
+            "u": 3,
+            "v": 2,
+            "w": 2.0
+          },
+          {
+            "u": 2,
+            "v": 1,
+            "w": 5.0
+          },
+          {
+            "u": 1,
+            "v": 0,
+            "w": 1.0
+          }
+        ],
+        "operations_count": 30,
+        "execution_time_ms": 0.1848,
+        "total_operations_count": 79,
+        "total_execution_time_ms": 0.3308
+      }
+    }
+  ]
+}

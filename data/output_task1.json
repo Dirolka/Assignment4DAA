@@ -1,0 +1,78 @@
+{
+  "results": [
+    {
+      "graph_id": 1,
+      "input_stats": {
+        "vertices": 8,
+        "edges": 8,
+        "density": "sparse",
+        "variant": "mixed",
+        "source": 4
+      },
+      "tarjan_scc": {
+        "num_sccs": 3,
+        "sccs": [
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            0
+          ],
+          [
+            7,
+            6,
+            5,
+            4
+          ]
+        ],
+        "operations_count": 40,
+        "execution_time_ms": 0.0427
+      },
+      "condensation_graph": {
+        "vertices": 3,
+        "edges": 1
+      },
+      "topological_sort": {
+        "topological_order": [
+          1,
+          2,
+          0
+        ],
+        "operations_count": 7,
+        "execution_time_ms": 0.1408
+      },
+      "shortest_path": {
+        "source": 4,
+        "path": [
+          2
+        ],
+        "edges": [],
+        "path_length": 0.0,
+        "operations_count": 0,
+        "execution_time_ms": 0.0427,
+        "total_operations_count": 47,
+        "total_execution_time_ms": 0.2262
+      },
+      "longest_path": {
+        "critical_path_length": 3.0,
+        "critical_path": [
+          1,
+          0
+        ],
+        "edges": [
+          {
+            "u": 1,
+            "v": 0,
+            "w": 3.0
+          }
+        ],
+        "operations_count": 3,
+        "execution_time_ms": 0.1495,
+        "total_operations_count": 50,
+        "total_execution_time_ms": 0.33299999999999996
+      }
+    }
+  ]
+}
