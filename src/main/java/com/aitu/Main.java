@@ -26,7 +26,6 @@ public class Main {
 
             warmupJIT();
 
-            // List of all 9 dataset files (tasks_01.json - tasks_09.json)
             String[] inputFiles = {
                 "data/tasks_01.json",
                 "data/tasks_02.json",
@@ -39,7 +38,6 @@ public class Main {
                 "data/tasks_09.json"
             };
 
-            // Process each dataset and create separate output files
             for (int i = 0; i < inputFiles.length; i++) {
                 String inputFile = inputFiles[i];
                 int taskNumber = i + 1;
@@ -53,7 +51,6 @@ public class Main {
                         taskResults.add(graphResult);
                     }
                     
-                    // Write individual output file for this task
                     writeJson(outputFile, taskResults);
                     System.out.println("Generated " + outputFile + " with " + taskResults.size() + " graph(s)");
                 } catch (Exception e) {
@@ -62,7 +59,6 @@ public class Main {
                 }
             }
 
-            // Write combined CSV with all results
             String[][] csvArray = csvData.toArray(new String[0][]);
             Metrics.writeCsv("data/output.csv", csvArray, false);
             
@@ -124,7 +120,6 @@ public class Main {
 
     private static void warmupJIT() {
         try {
-            // Use first dataset for warmup if it exists, otherwise skip
             try {
                 List<GraphData> warmupGraphs = InputReader.loadAllGraphs("data/tasks_01.json");
 
@@ -152,7 +147,6 @@ public class Main {
                     }
                 }
             } catch (IOException e) {
-                // Dataset files not generated yet, skip warmup
                 System.out.println("Warmup skipped: datasets not found. Run InputJsonGenerator first.");
             }
         } catch (Exception e) {

@@ -4,26 +4,19 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 
-/**
- * Tracks performance metrics for all algorithms.
- * Measures execution time and operation counts (comparisons, updates, etc.)
- */
 public class Metrics {
     private long startTime;
     private double executionTimeMs = 0.0;
     private String algorithmName;
 
-    // SCC-specific metrics (Tarjan)
     private long dfsVisits = 0;
     private long edgeExplorations = 0;
     private long stackOperations = 0;
     private long lowLinkUpdates = 0;
 
-    // Topological Sort metrics (Kahn)
     private long queueOperations = 0;
     private long inDegreeUpdates = 0;
 
-    // DAG Shortest/Longest Path metrics
     private long relaxations = 0;
     private long distanceUpdates = 0;
     private long comparisons = 0;
@@ -42,7 +35,6 @@ public class Metrics {
         executionTimeMs = (endTime - startTime) / 1_000_000.0;
     }
 
-    // Increment methods for each operation type
     public void incrementDFSVisit() {
         dfsVisits++;
     }
@@ -79,15 +71,11 @@ public class Metrics {
         comparisons++;
     }
 
-    // Getter method
     public double getExecutionTimeMs() {
         return executionTimeMs;
     }
 
 
-    /**
-     * Calculates total operations based on algorithm type.
-     */
     public long getTotalOperations() {
         if (algorithmName.contains("SCC") || algorithmName.contains("Tarjan")) {
             return dfsVisits + edgeExplorations + stackOperations + lowLinkUpdates;
@@ -99,9 +87,6 @@ public class Metrics {
         return 0;
     }
 
-    /**
-     * Resets all metrics to zero.
-     */
     public void reset() {
         dfsVisits = 0;
         edgeExplorations = 0;
@@ -115,9 +100,6 @@ public class Metrics {
         executionTimeMs = 0.0;
     }
 
-    /**
-     * Writes data to CSV file with semicolon delimiter.
-     */
     public static void writeCsv(String filePath, String[][] data, boolean append) throws IOException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, append))) {
             if (!append) {

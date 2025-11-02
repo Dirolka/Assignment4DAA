@@ -9,10 +9,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.*;
 
-/**
- * Generates test graphs with various structures for performance evaluation.
- * Creates both sparse and dense variants for comparison.
- */
 public class InputJsonGenerator {
     private final Random random;
     private final Gson gson;
@@ -22,11 +18,6 @@ public class InputJsonGenerator {
         this.gson = new GsonBuilder().setPrettyPrinting().create();
     }
 
-    /**
-     * Generates a single graph with specified structure and density.
-     * Sparse: nodeCount * 1.8 edges
-     * Dense: nodeCount * 4 edges (or close to complete graph)
-     */
     private JsonObject generateGraph(int id, int nodeCount, String variant, boolean isDense) {
         Set<String> edgeSet = new HashSet<>();
         JsonArray edges = new JsonArray();
@@ -38,7 +29,6 @@ public class InputJsonGenerator {
             targetEdges = (int)(nodeCount * 1.8);
         }
 
-        // Generate based on variant
         switch (variant) {
             case "pure_dag":
                 generatePureDAG(nodeCount, targetEdges, edges, edgeSet);
@@ -88,19 +78,14 @@ public class InputJsonGenerator {
         }
     }
 
-    /**
-     * Generates DAG by assigning levels and ensuring u < v implies level[u] < level[v]
-     */
     private void generatePureDAG(int n, int targetEdges, JsonArray edges, Set<String> edgeSet) {
         int[] level = new int[n];
         int numLevels = Math.max(3, (int)Math.sqrt(n));
 
-        // Assign levels: vertices with lower indices get lower levels
         for (int i = 0; i < n; i++) {
             level[i] = (i * numLevels) / n;
         }
 
-        // Add edges respecting levels (ensures acyclic)
         for (int i = 0; i < n - 1; i++) {
             for (int j = i + 1; j < n; j++) {
                 if (level[j] > level[i]) {
@@ -110,7 +95,6 @@ public class InputJsonGenerator {
             }
         }
 
-        // Fill remaining edges randomly while respecting DAG property
         int attempts = 0;
         int maxAttempts = 10000;
         while (edges.size() < targetEdges && attempts < maxAttempts) {
@@ -123,17 +107,12 @@ public class InputJsonGenerator {
         }
     }
 
-    /**
-     * Generates single cycle: 0->1->2->...->n-1->0
-     */
     private void generateOneCycle(int n, int targetEdges, JsonArray edges, Set<String> edgeSet) {
-        // Create cycle
         for (int i = 0; i < n - 1; i++) {
             addEdge(i, i + 1, edges, edgeSet);
         }
         addEdge(n - 1, 0, edges, edgeSet);
 
-        // Add random edges to reach target
         int attempts = 0;
         int maxAttempts = 10000;
         while (edges.size() < targetEdges && attempts < maxAttempts) {
@@ -146,28 +125,21 @@ public class InputJsonGenerator {
         }
     }
 
-    /**
-     * Generates two separate cycles and connects them
-     */
     private void generateTwoCycles(int n, int targetEdges, JsonArray edges, Set<String> edgeSet) {
         int split = n / 2;
 
-        // First cycle: 0->1->...->split-1->0
         for (int i = 0; i < split - 1; i++) {
             addEdge(i, i + 1, edges, edgeSet);
         }
         addEdge(split - 1, 0, edges, edgeSet);
 
-        // Second cycle: split->...->n-1->split
         for (int i = split; i < n - 1; i++) {
             addEdge(i, i + 1, edges, edgeSet);
         }
         addEdge(n - 1, split, edges, edgeSet);
 
-        // Connect cycles
         addEdge(random.nextInt(split), split + random.nextInt(n - split), edges, edgeSet);
 
-        // Fill remaining edges
         int attempts = 0;
         int maxAttempts = 10000;
         while (edges.size() < targetEdges && attempts < maxAttempts) {
@@ -181,9 +153,6 @@ public class InputJsonGenerator {
         }
     }
 
-    /**
-     * Generates multiple SCCs connected in a DAG structure
-     */
     private int generateSeveralSCCs(int n, int targetEdges, JsonArray edges,
                                     Set<String> edgeSet, int minSCCs, int maxSCCs) {
         int numSCCs = minSCCs + random.nextInt(maxSCCs - minSCCs + 1);
@@ -250,9 +219,6 @@ public class InputJsonGenerator {
         return numSCCs;
     }
 
-    /**
-     * Adds edge with random weight (1.0 to 10.0) if not duplicate
-     */
     private void addEdge(int u, int v, JsonArray edges, Set<String> edgeSet) {
         String key = u + "->" + v;
         if (!edgeSet.contains(key)) {
@@ -265,9 +231,6 @@ public class InputJsonGenerator {
         }
     }
 
-    /**
-     * Generates and saves a single graph dataset
-     */
     private void generateAndSaveDataset(String filename, int nodeCount, String variant, boolean isDense) throws IOException {
         JsonObject root = new JsonObject();
         JsonArray graphs = new JsonArray();
@@ -281,42 +244,15 @@ public class InputJsonGenerator {
         }
     }
 
-    /**
-     * Generates all 9 required datasets according to specifications:
-     * - Small (6-10 nodes): 3 variants
-     * - Medium (10-20 nodes): 3 variants
-     * - Large (20-50 nodes): 3 variants
-     * Each with different density levels and structures (cyclic/acyclic, multiple SCCs)
-     */
     public void generateAll() throws IOException {
-        // Small graphs (6-10 nodes): 3 datasets
-        // Task 1: Small DAG (sparse) - 6 nodes, pure DAG
         generateAndSaveDataset("tasks_01.json", 6, "pure_dag", false);
-        
-        // Task 2: Small cyclic (dense) - 8 nodes, one cycle
         generateAndSaveDataset("tasks_02.json", 8, "one_cycle", true);
-        
-        // Task 3: Small two cycles (sparse) - 10 nodes, two cycles
         generateAndSaveDataset("tasks_03.json", 10, "two_cycles", false);
-        
-        // Medium graphs (10-20 nodes): 3 datasets
-        // Task 4: Medium mixed SCCs (sparse) - 12 nodes, several SCCs
         generateAndSaveDataset("tasks_04.json", 12, "mixed", false);
-        
-        // Task 5: Medium DAG (dense) - 15 nodes, pure DAG
         generateAndSaveDataset("tasks_05.json", 15, "pure_dag", true);
-        
-        // Task 6: Medium multiple SCCs (dense) - 18 nodes, many SCCs
         generateAndSaveDataset("tasks_06.json", 18, "many_sccs", true);
-        
-        // Large graphs (20-50 nodes): 3 datasets
-        // Task 7: Large mixed SCCs (sparse) - 25 nodes, several SCCs
         generateAndSaveDataset("tasks_07.json", 25, "mixed", false);
-        
-        // Task 8: Large many SCCs (dense) - 35 nodes, many SCCs (performance test)
         generateAndSaveDataset("tasks_08.json", 35, "many_sccs", true);
-        
-        // Task 9: Large cyclic (sparse) - 45 nodes, multiple cycles (performance test)
         generateAndSaveDataset("tasks_09.json", 45, "two_cycles", false);
         
         System.out.println("Generated 9 datasets successfully:");
@@ -325,9 +261,6 @@ public class InputJsonGenerator {
         System.out.println("Tasks 07-09: Large (20-50 nodes)");
     }
 
-    /**
-     * Main entry point: generates all 9 required datasets
-     */
     public static void main(String[] args) {
         InputJsonGenerator generator = new InputJsonGenerator();
         try {
